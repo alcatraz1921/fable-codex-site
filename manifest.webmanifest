@@ -1,0 +1,21 @@
+{
+  "name": "FABLE CODEX — Evrensel Proje Bilgi Kütüphanesi",
+  "short_name": "FABLE CODEX",
+  "description": "46 arketip, 40 desen, 153 terim ve canlı desen simülasyonlarıyla tamamen çevrimdışı bilgi kütüphanesi.",
+  "lang": "tr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0D1614",
+  "theme_color": "#142019",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Desen Laboratuvarı", "url": "./#/lab" },
+    { "name": "Fable Zekâsı", "url": "./#/fable" },
+    { "name": "Aralıklı Tekrar", "url": "./#/fable/sinav" }
+  ]
+}
