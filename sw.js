@@ -1,5 +1,5 @@
 /* FABLE CODEX service worker — sürüm içerikten türetilir, elle dokunma. */
-const CACHE = "codex-ae97cfaa44ee";
+const CACHE = "codex-3049297242f5";
 const PRECACHE = [
   "./", "./index.html", "./manifest.webmanifest", "./favicon.svg",
   "./icons/icon-192.png", "./icons/icon-512.png",
