@@ -3957,6 +3957,14 @@ function obsidianVault() {
       "**Nasıl ölçülür:** " + k.olc, ""]),
     "# Playbook'lar", "", ...DATA.product.sections.flatMap(s => ["## " + s.icon + " " + s.name, s.desc, "",
       ...s.items.flatMap(it => ["### " + it.name, it.desc, ""])])].join("\n") });
+  if (DATA.calc) files.push({ path: F + "Hesap Masası.md", content: [DATA.calc.intro, "",
+    ...DATA.calc.items.flatMap(c => ["# " + c.ad, c.amac, "",
+      "**Formül:** " + c.formul, "",
+      "**Eşikler:**", ...c.esikler.map(e => "- " + e), ""])].join("\n") });
+  if (DATA.recipes) files.push({ path: F + "Reçete Defteri.md", content: [DATA.recipes.intro, "",
+    ...DATA.recipes.items.flatMap(r => ["# " + r.ad, r.amac, "",
+      "**Ne zaman:** " + r.ne_zaman, "",
+      "```", r.sablon, "```", ""])].join("\n") });
   if (DATA.sectors) files.push({ path: F + "Sektör Atlası.md", content: [DATA.sectors.intro, "",
     ...DATA.sectors.cats.flatMap(c => ["# " + c.icon + " " + c.name, "",
       ...DATA.sectors.items.filter(s => s.cat === c.id).flatMap(s => ["## " + s.sektor + " — " + s.marka, s.ozet, "",
@@ -4011,6 +4019,8 @@ function ankiTsv() {
   (DATA.basics ? DATA.basics.yapilar : []).forEach(y => rows.push("🧱 " + tek(y.ad) + " — ne zaman kullanılır?\t" + tek(y.nezaman) + " Maliyet: " + tek(y.maliyet) + "\tTemeller"));
   (DATA.basics ? DATA.basics.kaliplar : []).forEach(k => rows.push("🧩 İpucu: " + tek(k.ipucu) + " → hangi algoritma kalıbı?\t" + tek(k.ad) + " — örn. " + tek(k.ornek) + "\tTemeller"));
   (DATA.basics && DATA.basics.makine ? DATA.basics.makine : []).forEach(m => rows.push("⚙ " + tek(m.ad) + " — makine sezgisi ne?\t" + tek(m.sezgi) + " Tuzak: " + tek(m.tuzak) + "\tTemeller"));
+  // v23: işletme matematiği de ezbere bilinir — formül + eşik tek kartta
+  (DATA.calc ? DATA.calc.items : []).forEach(c => rows.push("₺ " + tek(c.ad) + " — formülü ve sağlıklı eşiği ne?\t" + tek(c.formul) + " Eşik: " + tek(c.esikler[c.esikler.length - 1]) + "\tHesap"));
   return rows.join("\n");
 }
 function downloadBlob(blob, name) {
